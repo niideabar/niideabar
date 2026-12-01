@@ -1,5 +1,9 @@
 // [nombre, precio sala, precio terraza, nota opcional]
 const CARTA = [
+  {id:"combos", t:"Combos", items:[
+    ["El Estudiante",6.50,7.00,"Hamburguesa de pollo con pan rústico + doble de Amstel o refresco"],
+    ["El Algarrobo",5.90,6.40,"Cualquier perrito gratinado (cebolla frita, bacon o ibérico) + tercio de Águila"],
+  ]},
   {id:"raciones", t:"Raciones", items:[
     ["Tequeños (6 uds.)",7.00,7.50],
     ["Patatas gajo 4 salsas",5.00,5.40],
