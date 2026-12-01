@@ -2,10 +2,36 @@
 // Cada oferta solo se ve en las cartas indicadas, entre las fechas y en la franja horaria (hora de Madrid).
 // - noches: fecha de la primera y la última noche (AAAA-MM-DD). Si la franja pasa de medianoche,
 //   la noche del día X dura hasta la hora de fin del día X+1.
+// - dias (opcional): días de la semana en que vale, 1 = lunes ... 7 = domingo.
 // - seccion: id de la sección de la carta donde además se marca la oferta (opcional).
 // Para quitar una oferta antes de tiempo, bórrala de la lista o pon activa:false.
 const OFERTAS = [
-  // (sin ofertas activas)
+  {
+    activa: true,
+    titulo: "Chupito de la casa gratis con cada copa",
+    texto: "Síguenos en Instagram y esta noche, de 21:00 a 00:30, te invitamos a un chupito de la casa con cada copa. Enséñale al camarero que nos sigues al pedir.",
+    enlace: { texto: "Seguir a @niideabar", url: "https://www.instagram.com/niideabar/" },
+    chip: "🥃 Chupito gratis con cada copa si nos sigues en Instagram",
+    icono: "🥃",
+    tarifas: ["sala"],
+    noches: { desde: "2026-12-01", hasta: "2026-12-07" },
+    inicio: "21:00",
+    fin: "00:30",
+    seccion: "copas",
+  },
+  {
+    activa: true,
+    titulo: "La merienda Ni Idea: doble + perrito por 4,50 €",
+    texto: "De lunes a jueves, de 17:00 a 20:00: una doble de Amstel y un perrito clásico con patatas chips por solo 4,50 € (por separado, 5,50 €).",
+    chip: "🌭 Merienda: doble + perrito clásico por 4,50 €",
+    icono: "🌭",
+    tarifas: ["sala"],
+    noches: { desde: "2026-12-02", hasta: "2026-12-15" },
+    dias: [1, 2, 3, 4],
+    inicio: "17:00",
+    fin: "20:00",
+    seccion: "perritos",
+  }
 ];
 
 (function(){
@@ -38,7 +64,12 @@ const OFERTAS = [
     if (!o.activa || !o.tarifas.includes(tarifa)) return false;
     if (probar) return true;
     const noche = nocheActual(o);
-    return noche !== null && noche >= o.noches.desde && noche <= o.noches.hasta;
+    if (noche === null || noche < o.noches.desde || noche > o.noches.hasta) return false;
+    if (o.dias) {
+      const d = new Date(noche + "T12:00:00Z").getUTCDay() || 7;
+      if (!o.dias.includes(d)) return false;
+    }
+    return true;
   }
   // Ventana emergente (mismo estilo que las fichas)
   let capa=null;
@@ -54,7 +85,7 @@ const OFERTAS = [
     }
     capa.firstChild.innerHTML =
       '<div class="fi-barra"><button type="button" class="fi-x" aria-label="Cerrar">×</button></div>' +
-      `<div class="of-emoji">🥃</div>` +
+      `<div class="of-emoji">${o.icono || '🥃'}</div>` +
       `<div class="of-et">Oferta de hoy · de ${o.inicio} a ${o.fin}</div>` +
       `<h2>${o.titulo}</h2><p>${o.texto}</p>` +
       (o.enlace ? `<a class="of-btn" href="${o.enlace.url}" target="_blank" rel="noopener">${o.enlace.texto}</a>` : '') +
