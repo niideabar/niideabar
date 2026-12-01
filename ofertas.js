@@ -5,18 +5,7 @@
 // - seccion: id de la sección de la carta donde además se marca la oferta (opcional).
 // Para quitar una oferta antes de tiempo, bórrala de la lista o pon activa:false.
 const OFERTAS = [
-  {
-    activa: true,
-    titulo: "Chupito de la casa gratis con cada copa",
-    texto: "Síguenos en Instagram y esta noche, de 21:00 a 00:30, te invitamos a un chupito de la casa con cada copa. Enséñale al camarero que nos sigues al pedir.",
-    enlace: { texto: "Seguir a @niideabar", url: "https://www.instagram.com/niideabar/" },
-    chip: "🥃 Chupito gratis con cada copa si nos sigues en Instagram",
-    tarifas: ["sala"],
-    noches: { desde: "2026-11-17", hasta: "2026-11-30" },
-    inicio: "21:00",
-    fin: "00:30",
-    seccion: "copas",
-  },
+  // (sin ofertas activas)
 ];
 
 (function(){
